@@ -1,0 +1,19 @@
+name: Synthetic audit tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash -n scripts/audit_storage.sh
+      - run: python3 -IB -m unittest discover -s tests -p "test_audit.py" -v
+      - name: macOS plutil and du on temporary fixtures
+        if: runner.os == 'macOS'
+        run: python3 -IB -m unittest discover -s tests -p "test_native.py" -v

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mac Clean Skill"
+  short_description: "Audit Mac storage and review cleanup choices"
+  default_prompt: "Use $mac-clean-skill for a read-only Mac storage review."
